@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>기관 문의 - 인지놀이터</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-depth="0" data-nav="contact">
+
+<header class="site-header" id="site-header"></header>
+
+<section>
+  <div class="container" style="max-width: 600px;">
+    <h1 class="section-title">기관 문의</h1>
+    <p class="section-sub">기관 패키지, 기관 앱, 개인 패키지는 문의 접수 후 담당자가 연락드립니다.<br>(MVP에서는 문의 내용이 이메일로 전달됩니다.)</p>
+
+    <div class="alert alert-success" id="contact-success">문의가 정상적으로 접수되었습니다. 담당자가 빠르게 연락드리겠습니다.</div>
+
+    <form class="card" id="contact-form">
+      <div class="field">
+        <label for="c-org">기관/이름</label>
+        <input type="text" id="c-org" placeholder="예: 행복복지관 / 홍길동" required>
+      </div>
+      <div class="field">
+        <label for="c-phone">연락처</label>
+        <input type="tel" id="c-phone" placeholder="010-0000-0000" required>
+      </div>
+      <div class="field">
+        <label for="c-email">이메일</label>
+        <input type="email" id="c-email" placeholder="example@email.com" required>
+      </div>
+      <div class="field">
+        <label for="c-product">문의 상품</label>
+        <select id="c-product">
+          <option value="org-package">기관 패키지 (태블릿 + 앱)</option>
+          <option value="org-app">기관 앱</option>
+          <option value="individual-package">개인 패키지 (태블릿 + 앱)</option>
+          <option value="etc">기타 문의</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="c-message">문의 내용</label>
+        <textarea id="c-message" rows="5" placeholder="문의하실 내용을 입력해 주세요."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">문의 제출하기</button>
+    </form>
+  </div>
+</section>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="js/main.js"></script>
+<script>
+const params = new URLSearchParams(location.search);
+if (params.get("product")) {
+  document.getElementById("c-product").value = params.get("product");
+}
+document.getElementById("contact-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  document.getElementById("contact-success").classList.add("show");
+  e.target.reset();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>관리자 대시보드 - 인지놀이터</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-depth="1" data-nav="" data-require="admin">
+
+<header class="site-header" id="site-header"></header>
+
+<div class="dash-layout">
+  <aside class="dash-sidebar">
+    <div class="org-name">내부 관리자</div>
+    <a href="index.html" class="active">Dashboard</a>
+    <a href="users.html">Users</a>
+    <a href="organizations.html">Organizations</a>
+    <a href="products.html">Products</a>
+    <a href="orders.html">Orders</a>
+    <a href="licenses.html">Licenses</a>
+    <a href="contracts.html">Contracts</a>
+    <a href="app-versions.html">App Versions</a>
+  </aside>
+  <main class="dash-main">
+    <div class="page-head"><h1>운영 현황 대시보드</h1></div>
+
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">전체 회원</div><div class="value">128</div></div>
+      <div class="stat-card"><div class="label">등록 기관</div><div class="value">6</div></div>
+      <div class="stat-card"><div class="label">이번달 신규 주문</div><div class="value">14</div></div>
+      <div class="stat-card"><div class="label">활성 License</div><div class="value">97</div></div>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>최근 주문</h3>
+        <table>
+          <thead><tr><th>주문번호</th><th>상품</th><th>상태</th></tr></thead>
+          <tbody>
+            <tr><td>ORD-1029</td><td>개인 앱</td><td><span class="badge badge-green">Paid</span></td></tr>
+            <tr><td>ORD-1028</td><td>기관 패키지</td><td><span class="badge badge-yellow">Pending</span></td></tr>
+            <tr><td>ORD-1027</td><td>개인 앱</td><td><span class="badge badge-green">Paid</span></td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:14px;"><a href="orders.html">주문 전체 보기 →</a></p>
+      </div>
+      <div class="card">
+        <h3>최근 기관 문의</h3>
+        <table>
+          <thead><tr><th>기관/이름</th><th>상품</th><th>상태</th></tr></thead>
+          <tbody>
+            <tr><td>행복복지관</td><td>기관 패키지</td><td><span class="badge badge-gray">검토중</span></td></tr>
+            <tr><td>은빛주간보호센터</td><td>기관 앱</td><td><span class="badge badge-green">승인완료</span></td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:14px;"><a href="organizations.html">기관 전체 보기 →</a></p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>결제 - 인지놀이터</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-depth="0" data-nav="products" data-require="general,organization,admin">
+
+<header class="site-header" id="site-header"></header>
+
+<section>
+  <div class="container" style="max-width: 560px;">
+    <h1 class="section-title">개인 앱 결제</h1>
+    <p class="section-sub">Toss Payments를 통해 결제가 진행됩니다. (프로토타입에서는 결제가 모의로 처리됩니다.)</p>
+
+    <div class="card" style="margin-bottom:20px;">
+      <h3>주문 상품</h3>
+      <table>
+        <tr><td>상품명</td><td style="text-align:right;">개인 앱 (월 이용권)</td></tr>
+        <tr><td>결제 금액</td><td style="text-align:right; font-weight:800;">9,900원 / 월</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>결제 수단</h3>
+      <div class="field">
+        <label>결제 방법</label>
+        <select id="pay-method">
+          <option>Toss Payments - 신용/체크카드</option>
+          <option>Toss Payments - 계좌이체</option>
+          <option>Toss Payments - 간편결제</option>
+        </select>
+      </div>
+      <button id="pay-btn" class="btn btn-primary btn-block">9,900원 결제하기</button>
+      <p class="disabled-note">🧪 프로토타입 결제 버튼입니다. 실제 결제가 청구되지 않으며, 클릭 시 결제 성공 → 주문(Purchase) 생성 → 이용권(License) 생성 흐름이 시뮬레이션됩니다.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="js/main.js"></script>
+<script>
+document.getElementById("pay-btn").addEventListener("click", () => {
+  const purchases = JSON.parse(localStorage.getItem("rp_purchases") || "[]");
+  const order = {
+    id: "ORD-" + Date.now(),
+    product: "개인 앱 (월 이용권)",
+    amount: 9900,
+    date: new Date().toISOString().slice(0, 10),
+    status: "Paid",
+  };
+  purchases.push(order);
+  localStorage.setItem("rp_purchases", JSON.stringify(purchases));
+
+  const license = {
+    id: "LIC-" + Date.now(),
+    product: "개인 앱",
+    issuedAt: order.date,
+    expiresAt: "2027-06-26",
+    status: "Active",
+  };
+  localStorage.setItem("rp_license", JSON.stringify(license));
+
+  alert("결제가 완료되었습니다. 이용권이 발급되었습니다.");
+  location.href = "mypage/purchases.html";
+});
+</script>
+</body>
+</html>

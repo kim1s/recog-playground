@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>내 정보 - 마이페이지</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-depth="1" data-nav="" data-require="general,organization,admin">
+
+<header class="site-header" id="site-header"></header>
+
+<section>
+  <div class="container" style="max-width: 760px;">
+    <div class="page-head"><h1>마이페이지</h1></div>
+
+    <div class="tabs">
+      <a href="index.html" class="active">내 정보</a>
+      <a href="purchases.html">구매 내역</a>
+      <a href="license.html">이용권 확인</a>
+    </div>
+
+    <div class="card">
+      <h3>프로필</h3>
+      <form id="profile-form">
+        <div class="field">
+          <label>이름</label>
+          <input type="text" id="p-name" value="">
+        </div>
+        <div class="field">
+          <label>이메일</label>
+          <input type="email" id="p-email" value="" disabled>
+        </div>
+        <div class="field">
+          <label>휴대폰 번호</label>
+          <input type="tel" id="p-phone" placeholder="010-0000-0000">
+        </div>
+        <button type="submit" class="btn btn-primary">정보 저장</button>
+      </form>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+      <h3>회원 유형</h3>
+      <p id="role-display" style="color: var(--color-text-light);"></p>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="../js/main.js"></script>
+<script>
+document.getElementById("p-name").value = RP.getName();
+document.getElementById("p-email").value = RP.getName().toLowerCase().replace(/\s/g, "") + "@example.com";
+const roleLabel = { general: "일반 회원 (General User)", organization: "기관 관리자 (Organization User)", admin: "내부 관리자 (Internal Admin)" };
+document.getElementById("role-display").textContent = roleLabel[RP.getRole()] || "-";
+
+document.getElementById("profile-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = document.getElementById("p-name").value;
+  RP.setSession(RP.getRole(), name);
+  alert("내 정보가 저장되었습니다.");
+  location.reload();
+});
+</script>
+</body>
+</html>

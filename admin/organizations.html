@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>기관 관리 - 내부 관리자</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-depth="1" data-nav="" data-require="admin">
+
+<header class="site-header" id="site-header"></header>
+
+<div class="dash-layout">
+  <aside class="dash-sidebar">
+    <div class="org-name">내부 관리자</div>
+    <a href="index.html">Dashboard</a>
+    <a href="users.html">Users</a>
+    <a href="organizations.html" class="active">Organizations</a>
+    <a href="products.html">Products</a>
+    <a href="orders.html">Orders</a>
+    <a href="licenses.html">Licenses</a>
+    <a href="contracts.html">Contracts</a>
+    <a href="app-versions.html">App Versions</a>
+  </aside>
+  <main class="dash-main">
+    <div class="page-head">
+      <h1>기관 관리</h1>
+      <button class="btn btn-primary" id="open-create">+ 기관 생성</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>기관명</th><th>담당자</th><th>상품</th><th>계약기간</th><th>상태</th><th>관리</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>행복복지관</td><td>복지관 담당자</td><td>기관 패키지</td><td>2026.01 ~ 2027.01</td>
+            <td><span class="badge badge-green">계약중</span></td>
+            <td><a href="#" class="action-link">수정</a><a href="#" class="action-link danger">삭제</a></td>
+          </tr>
+          <tr>
+            <td>은빛주간보호센터</td><td>이은빛</td><td>기관 앱</td><td>2026.03 ~ 2027.03</td>
+            <td><span class="badge badge-green">계약중</span></td>
+            <td><a href="#" class="action-link">수정</a><a href="#" class="action-link danger">삭제</a></td>
+          </tr>
+          <tr>
+            <td>한마음요양원</td><td>정한마음</td><td>기관 패키지</td><td>2025.06 ~ 2026.06</td>
+            <td><span class="badge badge-gray">만료</span></td>
+            <td><a href="#" class="action-link">수정</a><a href="#" class="action-link danger">삭제</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="disabled-note">기관 문의가 접수되면 이 화면에서 검토 후 '기관 생성'을 진행합니다. 생성 시 담당 회원의 유형이 Organization User로 전환됩니다.</p>
+  </main>
+</div>
+
+<div class="modal-overlay" id="create-modal">
+  <div class="modal-box">
+    <h3>기관 생성</h3>
+    <div class="field"><label>기관명</label><input type="text" placeholder="예: 행복복지관"></div>
+    <div class="field"><label>담당 회원 이메일</label><input type="email" placeholder="org-happy@example.com"></div>
+    <div class="field"><label>상품</label>
+      <select>
+        <option>기관 패키지</option>
+        <option>기관 앱</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="cancel-create">취소</button>
+      <button class="btn btn-primary" id="confirm-create">생성</button>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="../js/main.js"></script>
+<script>
+document.getElementById("open-create").addEventListener("click", () => document.getElementById("create-modal").classList.add("show"));
+document.getElementById("cancel-create").addEventListener("click", () => document.getElementById("create-modal").classList.remove("show"));
+document.getElementById("confirm-create").addEventListener("click", () => {
+  document.getElementById("create-modal").classList.remove("show");
+  alert("기관이 생성되었습니다. 해당 회원의 유형이 Organization User로 변경됩니다. (프로토타입)");
+});
+document.querySelectorAll(".action-link.danger").forEach(a => a.addEventListener("click", (e) => {
+  e.preventDefault();
+  if (confirm("이 기관을 삭제하시겠습니까?")) alert("삭제되었습니다. (프로토타입)");
+}));
+document.querySelectorAll(".action-link:not(.danger)").forEach(a => a.addEventListener("click", (e) => {
+  e.preventDefault();
+  alert("기관 정보 수정 화면입니다. (프로토타입)");
+}));
+</script>
+</body>
+</html>

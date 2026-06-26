@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>라이선스 관리 - 내부 관리자</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-depth="1" data-nav="" data-require="admin">
+
+<header class="site-header" id="site-header"></header>
+
+<div class="dash-layout">
+  <aside class="dash-sidebar">
+    <div class="org-name">내부 관리자</div>
+    <a href="index.html">Dashboard</a>
+    <a href="users.html">Users</a>
+    <a href="organizations.html">Organizations</a>
+    <a href="products.html">Products</a>
+    <a href="orders.html">Orders</a>
+    <a href="licenses.html" class="active">Licenses</a>
+    <a href="contracts.html">Contracts</a>
+    <a href="app-versions.html">App Versions</a>
+  </aside>
+  <main class="dash-main">
+    <div class="page-head">
+      <h1>License 관리</h1>
+      <button class="btn btn-primary" onclick="alert('License 생성 화면입니다. (프로토타입)')">+ License 생성</button>
+    </div>
+    <p class="disabled-note">서비스 이용 권한은 회원과 분리되어 License를 기준으로 판단합니다. (User → Purchase → License → App Access)</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>License ID</th><th>소유자</th><th>상품</th><th>발급일</th><th>만료일</th><th>상태</th><th>관리</th></tr></thead>
+        <tbody>
+          <tr><td>LIC-2001</td><td>김중년</td><td>개인 앱</td><td>2026-06-24</td><td>2026-07-24</td><td><span class="badge badge-green">Active</span></td><td><a href="#" class="action-link">수정</a><a href="#" class="action-link danger">종료</a></td></tr>
+          <tr><td>LIC-2000</td><td>행복복지관</td><td>기관 패키지</td><td>2026-01-10</td><td>2027-01-10</td><td><span class="badge badge-green">Active</span></td><td><a href="#" class="action-link">수정</a><a href="#" class="action-link danger">종료</a></td></tr>
+          <tr><td>LIC-1987</td><td>이영희</td><td>개인 앱</td><td>2025-06-15</td><td>2025-07-15</td><td><span class="badge badge-gray">Expired</span></td><td><a href="#" class="action-link">수정</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="../js/main.js"></script>
+<script>
+document.querySelectorAll(".action-link:not(.danger)").forEach(a => a.addEventListener("click", (e) => { e.preventDefault(); alert("License 수정 화면입니다. (프로토타입)"); }));
+document.querySelectorAll(".action-link.danger").forEach(a => a.addEventListener("click", (e) => { e.preventDefault(); if (confirm("이 License를 종료하시겠습니까?")) alert("License가 종료되었습니다. (프로토타입)"); }));
+</script>
+</body>
+</html>

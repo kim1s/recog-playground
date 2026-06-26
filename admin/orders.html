@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>주문 관리 - 내부 관리자</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-depth="1" data-nav="" data-require="admin">
+
+<header class="site-header" id="site-header"></header>
+
+<div class="dash-layout">
+  <aside class="dash-sidebar">
+    <div class="org-name">내부 관리자</div>
+    <a href="index.html">Dashboard</a>
+    <a href="users.html">Users</a>
+    <a href="organizations.html">Organizations</a>
+    <a href="products.html">Products</a>
+    <a href="orders.html" class="active">Orders</a>
+    <a href="licenses.html">Licenses</a>
+    <a href="contracts.html">Contracts</a>
+    <a href="app-versions.html">App Versions</a>
+  </aside>
+  <main class="dash-main">
+    <div class="page-head"><h1>주문 관리</h1></div>
+
+    <div class="toolbar">
+      <select id="status-filter">
+        <option value="">전체 상태</option>
+        <option>Pending</option>
+        <option>Paid</option>
+        <option>Cancelled</option>
+        <option>Refunded</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>주문번호</th><th>주문자</th><th>상품</th><th>금액</th><th>주문일</th><th>상태</th><th>관리</th></tr></thead>
+        <tbody id="order-rows"></tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="../js/main.js"></script>
+<script>
+let orders = [
+  { id: "ORD-1029", user: "김중년", product: "개인 앱", amount: 9900, date: "2026-06-24", status: "Paid" },
+  { id: "ORD-1028", user: "행복복지관", product: "기관 패키지", amount: 0, date: "2026-06-20", status: "Pending" },
+  { id: "ORD-1027", user: "이영희", product: "개인 앱", amount: 9900, date: "2026-06-15", status: "Paid" },
+  { id: "ORD-1026", user: "박지수", product: "개인 앱", amount: 9900, date: "2026-05-30", status: "Cancelled" },
+];
+const colorMap = { Paid: "badge-green", Pending: "badge-yellow", Cancelled: "badge-red", Refunded: "badge-gray" };
+function render() {
+  const filter = document.getElementById("status-filter").value;
+  const list = filter ? orders.filter(o => o.status === filter) : orders;
+  document.getElementById("order-rows").innerHTML = list.map(o => `
+    <tr>
+      <td>${o.id}</td><td>${o.user}</td><td>${o.product}</td>
+      <td>${o.amount.toLocaleString()}원</td><td>${o.date}</td>
+      <td><span class="badge ${colorMap[o.status]}">${o.status}</span></td>
+      <td>
+        <select class="status-select" data-id="${o.id}" style="font-size:12px; padding:4px 6px;">
+          ${["Pending","Paid","Cancelled","Refunded"].map(s => `<option ${s===o.status?"selected":""}>${s}</option>`).join("")}
+        </select>
+      </td>
+    </tr>`).join("");
+  document.querySelectorAll(".status-select").forEach(sel => sel.addEventListener("change", () => {
+    const o = orders.find(o => o.id === sel.dataset.id);
+    o.status = sel.value;
+    render();
+  }));
+}
+document.getElementById("status-filter").addEventListener("change", render);
+render();
+</script>
+</body>
+</html>

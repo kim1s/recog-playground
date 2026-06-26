@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>상품 관리 - 내부 관리자</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-depth="1" data-nav="" data-require="admin">
+
+<header class="site-header" id="site-header"></header>
+
+<div class="dash-layout">
+  <aside class="dash-sidebar">
+    <div class="org-name">내부 관리자</div>
+    <a href="index.html">Dashboard</a>
+    <a href="users.html">Users</a>
+    <a href="organizations.html">Organizations</a>
+    <a href="products.html" class="active">Products</a>
+    <a href="orders.html">Orders</a>
+    <a href="licenses.html">Licenses</a>
+    <a href="contracts.html">Contracts</a>
+    <a href="app-versions.html">App Versions</a>
+  </aside>
+  <main class="dash-main">
+    <div class="page-head">
+      <h1>상품 관리</h1>
+      <button class="btn btn-primary" onclick="alert('상품 등록 화면입니다. (프로토타입)')">+ 상품 등록</button>
+    </div>
+
+    <p class="disabled-note">상품은 Target(Organization/Individual) × Delivery(Tablet/App) 두 속성의 조합으로 내부에서 관리됩니다.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>상품명</th><th>Target</th><th>Delivery</th><th>구매 방식</th><th>가격</th><th>상태</th><th>관리</th></tr></thead>
+        <tbody>
+          <tr><td>기관 패키지</td><td>Organization</td><td>Tablet</td><td>문의</td><td>별도 협의</td><td><span class="badge badge-green">판매중</span></td><td><a href="#" class="action-link">수정</a></td></tr>
+          <tr><td>기관 앱</td><td>Organization</td><td>App</td><td>문의</td><td>별도 협의</td><td><span class="badge badge-green">판매중</span></td><td><a href="#" class="action-link">수정</a></td></tr>
+          <tr><td>개인 패키지</td><td>Individual</td><td>Tablet</td><td>문의</td><td>별도 협의</td><td><span class="badge badge-green">판매중</span></td><td><a href="#" class="action-link">수정</a></td></tr>
+          <tr><td>개인 앱</td><td>Individual</td><td>App</td><td>웹 결제</td><td>9,900원/월</td><td><span class="badge badge-green">판매중</span></td><td><a href="#" class="action-link">수정</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="../js/main.js"></script>
+<script>
+document.querySelectorAll(".action-link").forEach(a => a.addEventListener("click", (e) => {
+  e.preventDefault();
+  alert("상품 수정 화면입니다. (프로토타입)");
+}));
+</script>
+</body>
+</html>

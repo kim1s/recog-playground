@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>훈련결과 - 기관 관리자</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-depth="1" data-nav="" data-require="organization">
+
+<header class="site-header" id="site-header"></header>
+
+<div class="dash-layout">
+  <aside class="dash-sidebar">
+    <div class="org-name">행복복지관</div>
+    <a href="index.html">대시보드</a>
+    <a href="members.html">회원관리</a>
+    <a href="results.html" class="active">훈련결과</a>
+  </aside>
+  <main class="dash-main">
+    <div class="page-head"><h1>회원별 훈련 결과</h1></div>
+
+    <div class="toolbar">
+      <select id="member-select"></select>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">최근 7일 평균 점수</div><div class="value">82점</div></div>
+      <div class="stat-card"><div class="label">총 훈련 횟수</div><div class="value">24회</div></div>
+      <div class="stat-card"><div class="label">최근 훈련일</div><div class="value" style="font-size:18px;">2026-06-24</div></div>
+      <div class="stat-card"><div class="label">연속 훈련일</div><div class="value">5일</div></div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>날짜</th><th>훈련 영역</th><th>점수</th><th>소요시간</th></tr></thead>
+        <tbody>
+          <tr><td>2026-06-24</td><td>기억력</td><td>88점</td><td>12분</td></tr>
+          <tr><td>2026-06-23</td><td>집중력</td><td>76점</td><td>9분</td></tr>
+          <tr><td>2026-06-22</td><td>판단력</td><td>81점</td><td>10분</td></tr>
+          <tr><td>2026-06-20</td><td>기억력</td><td>79점</td><td>11분</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="disabled-note">훈련 데이터는 Android 앱과 연동되어 조회됩니다. MVP에서는 조회 기능만 제공되며, 위 데이터는 프로토타입 샘플입니다.</p>
+  </main>
+</div>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="../js/main.js"></script>
+<script>
+const list = JSON.parse(localStorage.getItem("rp_seniors") || "[]");
+const sel = document.getElementById("member-select");
+sel.innerHTML = list.map(s => `<option value="${s.id}">${s.name}</option>`).join("") || "<option>등록된 회원이 없습니다</option>";
+const preselect = new URLSearchParams(location.search).get("id");
+if (preselect) sel.value = preselect;
+</script>
+</body>
+</html>

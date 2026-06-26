@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>기관 대시보드 - 인지놀이터</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-depth="1" data-nav="" data-require="organization">
+
+<header class="site-header" id="site-header"></header>
+
+<div class="dash-layout">
+  <aside class="dash-sidebar">
+    <div class="org-name">행복복지관</div>
+    <a href="index.html" class="active">대시보드</a>
+    <a href="members.html">회원관리</a>
+    <a href="results.html">훈련결과</a>
+  </aside>
+  <main class="dash-main">
+    <div class="page-head"><h1>대시보드</h1></div>
+
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">등록된 시니어 회원</div><div class="value" id="stat-members">0</div></div>
+      <div class="stat-card"><div class="label">이용 중인 License</div><div class="value">1</div></div>
+      <div class="stat-card"><div class="label">계약 기간</div><div class="value" style="font-size:16px;">2026.01 ~ 2027.01</div></div>
+      <div class="stat-card"><div class="label">상품 유형</div><div class="value" style="font-size:16px;">기관 패키지</div></div>
+    </div>
+
+    <div class="card">
+      <h3>기관 정보</h3>
+      <table>
+        <tr><td>기관명</td><td>행복복지관</td></tr>
+        <tr><td>담당자</td><td id="d-manager"></td></tr>
+        <tr><td>계약 상품</td><td>기관 패키지 (태블릿 + 앱)</td></tr>
+        <tr><td>계약 상태</td><td><span class="badge badge-green">계약중</span></td></tr>
+      </table>
+      <p class="disabled-note">기관 정보 수정이 필요하면 내부 관리자에게 문의해 주세요. (MVP에서는 기관 관리자가 직접 기관 정보를 수정할 수 없습니다.)</p>
+    </div>
+  </main>
+</div>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="../js/main.js"></script>
+<script>
+function seedSeniors() {
+  if (!localStorage.getItem("rp_seniors")) {
+    localStorage.setItem("rp_seniors", JSON.stringify([
+      { id: 1, name: "김말순", age: 78, gender: "여", phone: "010-1111-2222", registeredAt: "2026-01-10" },
+      { id: 2, name: "이정환", age: 81, gender: "남", phone: "010-2222-3333", registeredAt: "2026-01-12" },
+      { id: 3, name: "박순자", age: 75, gender: "여", phone: "010-3333-4444", registeredAt: "2026-02-01" },
+    ]));
+  }
+}
+seedSeniors();
+document.getElementById("stat-members").textContent = JSON.parse(localStorage.getItem("rp_seniors")).length;
+document.getElementById("d-manager").textContent = RP.getName();
+</script>
+</body>
+</html>

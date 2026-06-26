@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>이용권 확인 - 마이페이지</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-depth="1" data-nav="" data-require="general,organization,admin">
+
+<header class="site-header" id="site-header"></header>
+
+<section>
+  <div class="container" style="max-width: 760px;">
+    <div class="page-head"><h1>마이페이지</h1></div>
+
+    <div class="tabs">
+      <a href="index.html">내 정보</a>
+      <a href="purchases.html">구매 내역</a>
+      <a href="license.html" class="active">이용권 확인</a>
+    </div>
+
+    <div id="license-card"></div>
+  </div>
+</section>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="../js/main.js"></script>
+<script>
+const license = JSON.parse(localStorage.getItem("rp_license") || "null");
+const wrap = document.getElementById("license-card");
+if (!license) {
+  wrap.innerHTML = `
+    <div class="card empty-state">
+      <div class="icon">🔑</div>
+      <p>발급된 이용권(License)이 없습니다.</p>
+      <a href="../products.html" class="btn btn-primary btn-sm">상품 구매하기</a>
+    </div>`;
+} else {
+  wrap.innerHTML = `
+    <div class="card">
+      <h3>${license.product}</h3>
+      <table>
+        <tr><td>License ID</td><td style="text-align:right;">${license.id}</td></tr>
+        <tr><td>발급일</td><td style="text-align:right;">${license.issuedAt}</td></tr>
+        <tr><td>만료일</td><td style="text-align:right;">${license.expiresAt}</td></tr>
+        <tr><td>상태</td><td style="text-align:right;"><span class="badge badge-green">${license.status}</span></td></tr>
+      </table>
+      <p class="disabled-note">앱에서 동일 계정으로 로그인하면 이 이용권을 기준으로 서비스 이용 가능 여부가 판단됩니다.</p>
+    </div>`;
+}
+</script>
+</body>
+</html>

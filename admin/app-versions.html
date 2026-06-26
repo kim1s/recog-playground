@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>앱 버전 관리 - 내부 관리자</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-depth="1" data-nav="" data-require="admin">
+
+<header class="site-header" id="site-header"></header>
+
+<div class="dash-layout">
+  <aside class="dash-sidebar">
+    <div class="org-name">내부 관리자</div>
+    <a href="index.html">Dashboard</a>
+    <a href="users.html">Users</a>
+    <a href="organizations.html">Organizations</a>
+    <a href="products.html">Products</a>
+    <a href="orders.html">Orders</a>
+    <a href="licenses.html">Licenses</a>
+    <a href="contracts.html">Contracts</a>
+    <a href="app-versions.html" class="active">App Versions</a>
+  </aside>
+  <main class="dash-main">
+    <div class="page-head"><h1>앱 버전 관리</h1></div>
+
+    <div class="card" style="max-width:480px;">
+      <form id="version-form">
+        <div class="field"><label>최신 버전</label><input type="text" id="v-latest" value="1.4.2"></div>
+        <div class="field"><label>최소 지원 버전</label><input type="text" id="v-min" value="1.2.0"></div>
+        <div class="field">
+          <label>강제 업데이트</label>
+          <select id="v-force">
+            <option value="false">사용 안 함</option>
+            <option value="true">사용</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary">저장</button>
+      </form>
+    </div>
+  </main>
+</div>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="../js/main.js"></script>
+<script>
+document.getElementById("version-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  alert("앱 버전 정보가 저장되었습니다. (프로토타입)");
+});
+</script>
+</body>
+</html>

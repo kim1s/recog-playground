@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>구매 내역 - 마이페이지</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-depth="1" data-nav="" data-require="general,organization,admin">
+
+<header class="site-header" id="site-header"></header>
+
+<section>
+  <div class="container" style="max-width: 760px;">
+    <div class="page-head"><h1>마이페이지</h1></div>
+
+    <div class="tabs">
+      <a href="index.html">내 정보</a>
+      <a href="purchases.html" class="active">구매 내역</a>
+      <a href="license.html">이용권 확인</a>
+    </div>
+
+    <div id="purchase-list"></div>
+  </div>
+</section>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="../js/main.js"></script>
+<script>
+const purchases = JSON.parse(localStorage.getItem("rp_purchases") || "[]");
+const wrap = document.getElementById("purchase-list");
+if (purchases.length === 0) {
+  wrap.innerHTML = `
+    <div class="card empty-state">
+      <div class="icon">🧾</div>
+      <p>아직 구매 내역이 없습니다.</p>
+      <a href="../products.html" class="btn btn-primary btn-sm">상품 보러가기</a>
+    </div>`;
+} else {
+  wrap.innerHTML = `
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>주문번호</th><th>상품</th><th>결제일</th><th>금액</th><th>상태</th></tr></thead>
+        <tbody>
+          ${purchases.map(p => `
+            <tr>
+              <td>${p.id}</td>
+              <td>${p.product}</td>
+              <td>${p.date}</td>
+              <td>${p.amount.toLocaleString()}원</td>
+              <td><span class="badge badge-green">${p.status}</span></td>
+            </tr>`).join("")}
+        </tbody>
+      </table>
+    </div>`;
+}
+</script>
+</body>
+</html>

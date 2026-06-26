@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>회원관리 - 기관 관리자</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-depth="1" data-nav="" data-require="organization">
+
+<header class="site-header" id="site-header"></header>
+
+<div class="dash-layout">
+  <aside class="dash-sidebar">
+    <div class="org-name">행복복지관</div>
+    <a href="index.html">대시보드</a>
+    <a href="members.html" class="active">회원관리</a>
+    <a href="results.html">훈련결과</a>
+  </aside>
+  <main class="dash-main">
+    <div class="breadcrumb">
+      <a href="index.html">기관 관리</a> <span class="sep">›</span> <span class="current">회원관리</span>
+    </div>
+    <div class="page-head">
+      <h1>시니어 회원관리</h1>
+      <a href="members-new.html" class="btn btn-primary">+ 회원 등록</a>
+    </div>
+
+    <div class="toolbar">
+      <input type="search" id="search-input" placeholder="이름으로 검색">
+      <span class="spacer"></span>
+      <span style="font-size:13px; color: var(--color-text-light);">총 <strong id="count">0</strong>명</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>이름</th><th>나이</th><th>성별</th><th>연락처</th><th>등록일</th><th>관리</th></tr></thead>
+        <tbody id="member-rows"></tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<div class="modal-overlay" id="delete-modal">
+  <div class="modal-box">
+    <h3>회원을 삭제하시겠습니까?</h3>
+    <p style="color: var(--color-text-light); font-size: 14px;" id="delete-target"></p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="cancel-delete">취소</button>
+      <button class="btn btn-danger" id="confirm-delete">삭제</button>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="../js/main.js"></script>
+<script>
+function getSeniors() { return JSON.parse(localStorage.getItem("rp_seniors") || "[]"); }
+function saveSeniors(list) { localStorage.setItem("rp_seniors", JSON.stringify(list)); }
+
+let targetId = null;
+
+function render() {
+  const keyword = document.getElementById("search-input").value.trim();
+  const list = getSeniors().filter(s => s.name.includes(keyword));
+  document.getElementById("count").textContent = getSeniors().length;
+  const rows = document.getElementById("member-rows");
+  if (list.length === 0) {
+    rows.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--color-text-light); padding:40px;">등록된 회원이 없습니다.</td></tr>`;
+    return;
+  }
+  rows.innerHTML = list.map(s => `
+    <tr>
+      <td><a href="members-detail.html?id=${s.id}">${s.name}</a></td>
+      <td>${s.age}세</td>
+      <td>${s.gender}</td>
+      <td>${s.phone}</td>
+      <td>${s.registeredAt}</td>
+      <td>
+        <a href="members-detail.html?id=${s.id}" class="action-link">상세</a>
+        <a href="#" class="action-link danger" data-id="${s.id}" data-name="${s.name}">삭제</a>
+      </td>
+    </tr>`).join("");
+
+  rows.querySelectorAll(".action-link.danger").forEach(a => {
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      targetId = parseInt(a.dataset.id, 10);
+      document.getElementById("delete-target").textContent = `'${a.dataset.name}' 회원을 목록에서 삭제합니다. 이 작업은 되돌릴 수 없습니다.`;
+      document.getElementById("delete-modal").classList.add("show");
+    });
+  });
+}
+
+document.getElementById("search-input").addEventListener("input", render);
+document.getElementById("cancel-delete").addEventListener("click", () => document.getElementById("delete-modal").classList.remove("show"));
+document.getElementById("confirm-delete").addEventListener("click", () => {
+  saveSeniors(getSeniors().filter(s => s.id !== targetId));
+  document.getElementById("delete-modal").classList.remove("show");
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
