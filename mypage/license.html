@@ -43,7 +43,7 @@ if (!license) {
       <table>
         <tr><td>License ID</td><td style="text-align:right;">${license.id}</td></tr>
         <tr><td>발급일</td><td style="text-align:right;">${license.issuedAt}</td></tr>
-        <tr><td>만료일</td><td style="text-align:right;">${license.expiresAt}</td></tr>
+        <tr><td>만료일</td><td style="text-align:right;">${license.expiresAt || "평생 이용 (만료 없음)"}</td></tr>
         <tr><td>상태</td><td style="text-align:right;"><span class="badge badge-green">${license.status}</span></td></tr>
       </table>
       <p class="disabled-note">앱에서 동일 계정으로 로그인하면 이 이용권을 기준으로 서비스 이용 가능 여부가 판단됩니다.</p>

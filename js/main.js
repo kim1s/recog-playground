@@ -69,7 +69,7 @@ function renderHeader() {
 
   header.innerHTML = `
     <div class="container">
-      <a href="${root}index.html" class="logo"><span>인지놀이터</span><span class="dot">●</span></a>
+      <a href="${root}index.html" class="logo"><img src="${root}assets/logo.png" alt="인지놀이터" class="logo-img"></a>
       <nav class="main-nav" id="main-nav">
         ${navItems.map(i => `<a href="${i.href}" class="${active === i.key ? "active" : ""}">${i.label}</a>`).join("")}
       </nav>
